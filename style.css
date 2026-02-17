@@ -1,92 +1,121 @@
-*{
-    padding: 0px;
-    margin: 0px;
-    box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
+:root {
+  --bg-1: #07010f;
+  --bg-2: #13042b;
+  --neon-pink: #ff2bd6;
+  --neon-cyan: #10f0ff;
+  --neon-green: #39ff14;
+  --neon-purple: #8a2be2;
+  --text: #eafcff;
 }
-#root{
-    min-height: 100vh;
-    width: 100%;
-   
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
-.container{
-    width: 100%;
-    height: 100vh;
-    background: linear-gradient(to bottom,blue,navy);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top, var(--bg-2), var(--bg-1) 60%);
+  color: var(--text);
 }
-.wrapper{
-    background-color: whitesmoke;
-    border-radius: 15px;
-    width: 50%;
-    outline: none;
-    border: none;
-    height: auto;
-    padding: 0% 2%;
+
+.game-shell {
+  width: min(92vw, 620px);
+  padding: 1.25rem;
+  border: 2px solid #3d146b;
+  border-radius: 18px;
+  background: rgba(7, 1, 15, 0.86);
+  box-shadow: 0 0 20px rgba(16, 240, 255, 0.32), 0 0 50px rgba(255, 43, 214, 0.18);
 }
-.head{
-   
-    width: 100%;
-    height: 20%;
-    border-radius: 15px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 5%;
-    padding: 15% 5%;
+
+h1 {
+  text-align: center;
+  letter-spacing: 0.14em;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px rgba(16, 240, 255, 0.5);
+  margin-bottom: 0.75rem;
 }
-.head input{
-    width: 60%;
-    height: 50px;
-    border: none;
-    outline: none;
-   border-radius: 5px;
-   border: 1px solid rgba(0, 0, 0, 0.211);
+
+.hud {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
 }
-.head input:hover{
-     border: 2px solid rgb(10, 137, 221);
+
+.hud p {
+  color: var(--neon-pink);
+  text-shadow: 0 0 8px rgba(255, 43, 214, 0.65);
 }
-.head button{
-    width: 20%;
-    height: 50px;
-    background-color: blue;
-    border: none;
-    outline: none;
-    border-radius: 5px;
-    color: white;
-    cursor: pointer;
+
+#restart {
+  border: 1px solid var(--neon-cyan);
+  background: transparent;
+  color: var(--neon-cyan);
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s ease;
 }
-.head button:hover{
-   
-    background-color: rgb(5, 5, 191);
+
+#restart:hover {
+  box-shadow: 0 0 12px rgba(16, 240, 255, 0.7);
 }
-.list-items{
-    background-color: transparent;
-    height: auto;
-    border-bottom-left-radius: 5px;
-    border-bottom-right-radius: 5px;
+
+.board {
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  grid-template-rows: repeat(20, 1fr);
+  gap: 2px;
+  padding: 2px;
+  border-radius: 10px;
+  border: 1px solid #2a1059;
+  background: rgba(19, 4, 43, 0.9);
 }
-li{
-    list-style-type: none;
-    display: flex;
-    justify-content: center;
-    margin-top: 5px;
-    background-color: rgba(0, 195, 255, 0.838);
-    height: 40px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 10px;
-    justify-content: space-between;
-    padding: 0px 10px;
+
+.cell {
+  border-radius: 4px;
+  background: rgba(10, 5, 25, 0.9);
 }
-input::placeholder{
-    padding-left: 10px;
+
+.cell.snake {
+  background: var(--neon-green);
+  box-shadow: 0 0 6px var(--neon-green), 0 0 10px rgba(57, 255, 20, 0.65);
 }
-h1{
-    margin-bottom: 50px;
-    color: white;
+
+.cell.head {
+  background: var(--neon-cyan);
+  box-shadow: 0 0 7px var(--neon-cyan), 0 0 14px rgba(16, 240, 255, 0.8);
+}
+
+.cell.food {
+  background: var(--neon-pink);
+  box-shadow: 0 0 8px var(--neon-pink), 0 0 16px rgba(255, 43, 214, 0.85);
+  animation: blink 0.65s infinite;
+}
+
+.help {
+  margin-top: 0.8rem;
+  text-align: center;
+  color: #c6b6ff;
+  font-size: 0.95rem;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.78);
+  }
 }
